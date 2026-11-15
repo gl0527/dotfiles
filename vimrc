@@ -104,6 +104,24 @@ set wildoptions=pum
 set splitright
 set splitbelow
 
+" Hide the top help banner (press 'I' inside netrw to toggle it back)
+let g:netrw_banner = 0
+
+" Set view style to tree view (0=thin, 1=long, 2=wide, 3=tree)
+let g:netrw_liststyle = 3
+
+" Open files in the previous window (ideal for sidebar workflows)
+let g:netrw_browse_split = 4
+
+" Open vertical splits to the right
+let g:netrw_altv = 1
+
+" Set netrw window width to 20% of the screen
+let g:netrw_winsize = 20
+
+" Sync netrw's current directory with Vim's working directory
+let g:netrw_keepdir = 0
+
 " ==========================================
 " TEXT FORMATTING & INDENTATION
 " ==========================================
@@ -226,3 +244,6 @@ inoremap <expr> } strpart(getline('.'), col('.')-1, 1) == '}' ? "\<Right>" : "}"
 inoremap <expr> " strpart(getline('.'), col('.')-1, 1) == '"' ? "\<Right>" : "\"\"\<Left>"
 inoremap <expr> ' strpart(getline('.'), col('.')-1, 1) == "'" ? "\<Right>" : "''\<Left>"
 inoremap <expr> ` strpart(getline('.'), col('.')-1, 1) == '`' ? "\<Right>" : "``\<Left>"
+
+" Toggle file explorer sidebar
+nnoremap <leader>e :Lexplore<CR>
