@@ -204,6 +204,10 @@ augroup MyVimrcAutocommands
   autocmd FileType c,cpp inoremap <buffer> . .<C-x><C-o>
   autocmd FileType c,cpp inoremap <buffer> -> -><C-x><C-o>
   autocmd FileType cpp inoremap <buffer> :: ::<C-x><C-o>
+
+  " Generate ctags at Git root (or current directory if not in a Git repo)
+  autocmd FileType c,cpp command! -buffer Ctags silent! execute '!ctags -R --sort=yes --c++-kinds=+p --fields=+iaS ' . shellescape(trim(system('git rev-parse --show-toplevel 2>/dev/null || pwd'))) . ' &'
+  autocmd FileType c,cpp nnoremap <buffer> <leader>t :Ctags<CR>
 augroup END
 
 " ==========================================
