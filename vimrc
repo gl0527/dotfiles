@@ -100,6 +100,12 @@ set wildmenu
 set wildmode=longest:full,full
 set wildoptions=pum
 
+" Set completion popup menu behavior
+set completeopt=menuone,noinsert,noselect
+
+" Make <C-n> search in tags files as well
+set complete=.,w,b,u,t,i
+
 " Make splitting behavior feel natural
 set splitright
 set splitbelow
@@ -190,6 +196,14 @@ augroup MyVimrcAutocommands
 
   " Set build environment for C/C++
   autocmd FileType c,cpp compiler gcc
+
+  " Set code completion for C/C++ via ctags
+  autocmd Filetype c,cpp setlocal omnifunc=ccomplete#Complete
+
+  " Autotrigger omni completion only when typing ., -> or ::
+  autocmd FileType c,cpp inoremap <buffer> . .<C-x><C-o>
+  autocmd FileType c,cpp inoremap <buffer> -> -><C-x><C-o>
+  autocmd FileType cpp inoremap <buffer> :: ::<C-x><C-o>
 augroup END
 
 " ==========================================
@@ -247,3 +261,10 @@ inoremap <expr> ` strpart(getline('.'), col('.')-1, 1) == '`' ? "\<Right>" : "``
 
 " Toggle file explorer sidebar
 nnoremap <leader>e :Lexplore<CR>
+
+" Jump to definition
+nnoremap <leader>d g<C-]>
+
+" Triggers <C-x><C-n> (keyword completion) in any file type
+inoremap <C-Space> <C-x><C-n>
+inoremap <C-@> <C-x><C-n>
