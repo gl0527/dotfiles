@@ -244,21 +244,6 @@ nnoremap [f :cNfile<CR>
 " Toggle the quickfix window open/closed entirely using leader+q
 nnoremap <expr> <leader>q empty(filter(getwininfo(), 'v:val.quickfix')) ? ':copen 5<CR>' : ':cclose<CR>'
 
-" Auto-close opening brackets
-inoremap ( ()<Left>
-inoremap [ []<Left>
-inoremap { {}<Left>
-
-" Skip over closing brackets if already under the cursor
-inoremap <expr> ) strpart(getline('.'), col('.')-1, 1) == ')' ? "\<Right>" : ")"
-inoremap <expr> ] strpart(getline('.'), col('.')-1, 1) == ']' ? "\<Right>" : "]"
-inoremap <expr> } strpart(getline('.'), col('.')-1, 1) == '}' ? "\<Right>" : "}"
-
-" Auto-close quotes, or skip over if already under the cursor
-inoremap <expr> " strpart(getline('.'), col('.')-1, 1) == '"' ? "\<Right>" : "\"\"\<Left>"
-inoremap <expr> ' strpart(getline('.'), col('.')-1, 1) == "'" ? "\<Right>" : "''\<Left>"
-inoremap <expr> ` strpart(getline('.'), col('.')-1, 1) == '`' ? "\<Right>" : "``\<Left>"
-
 " Toggle file explorer sidebar
 nnoremap <leader>e :Lexplore<CR>
 
